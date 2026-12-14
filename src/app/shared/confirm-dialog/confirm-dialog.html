@@ -1,0 +1,10 @@
+<dialog #dialog class="dialog" aria-labelledby="confirm-dialog-title">
+  <h2 id="confirm-dialog-title">{{ title() }}</h2>
+  <div class="dialog__body"><ng-content /></div>
+  <div class="dialog__actions">
+    <button type="button" class="btn" (click)="close()" autofocus>Скасувати</button>
+    <button type="button" class="btn" [class.btn--danger]="danger()" [class.btn--primary]="!danger()" (click)="confirm()">
+      {{ confirmText() }}
+    </button>
+  </div>
+</dialog>

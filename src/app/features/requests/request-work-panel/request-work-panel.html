@@ -1,0 +1,101 @@
+<section class="card panel" aria-labelledby="work-title">
+  <h2 id="work-title">Виконані роботи й матеріали</h2>
+
+  @if (error(); as message) {
+    <div class="alert" role="alert">{{ message }}</div>
+  }
+
+  <div class="tables">
+    <div class="table-wrap">
+      <table>
+        <caption>Роботи</caption>
+        <thead>
+          <tr><th scope="col">Опис</th><th scope="col" class="num">Вартість</th></tr>
+        </thead>
+        <tbody>
+          @for (work of request().workItems; track work.id) {
+            <tr><td>{{ work.description }}</td><td class="num">{{ work.price | currency: 'UAH' : 'symbol-narrow' }}</td></tr>
+          } @empty {
+            <tr><td colspan="2" class="empty">Робіт ще не додано.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Матеріали</caption>
+        <thead>
+          <tr><th scope="col">Матеріал</th><th scope="col" class="num">К-сть</th><th scope="col" class="num">Сума</th></tr>
+        </thead>
+        <tbody>
+          @for (material of request().materials; track material.materialId) {
+            <tr>
+              <td>{{ material.name }} <span class="code">{{ material.code }}</span></td>
+              <td class="num">{{ material.quantity }}</td>
+              <td class="num">{{ material.quantity * material.unitPrice | currency: 'UAH' : 'symbol-narrow' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3" class="empty">Матеріали не використовувались.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="total">
+    Разом: <strong>{{ total() | currency: 'UAH' : 'symbol-narrow' }}</strong>
+    <span class="hint">(роботи {{ worksTotal() | currency: 'UAH' : 'symbol-narrow' }} + матеріали {{ materialsTotal() | currency: 'UAH' : 'symbol-narrow' }})</span>
+  </p>
+
+  @if (canRecord()) {
+    <div class="forms">
+      <form [formGroup]="workForm" #workDirective="ngForm" (ngSubmit)="addWork(workDirective)" aria-labelledby="add-work-title">
+        <h3 id="add-work-title">Додати роботу</h3>
+        <div class="field">
+          <label for="work-description">Опис роботи</label>
+          <input id="work-description" formControlName="description" maxlength="300"
+                 [attr.aria-invalid]="workForm.controls.description.touched && workForm.controls.description.invalid" />
+        </div>
+        <div class="field">
+          <label for="work-price">Вартість, ₴</label>
+          <input id="work-price" type="number" min="0" step="10" formControlName="price"
+                 [attr.aria-invalid]="workForm.controls.price.touched && workForm.controls.price.invalid" />
+        </div>
+        @if (workForm.touched && workForm.invalid) {
+          <p class="field-error">Вкажіть опис (від 3 символів) і вартість від 0 до 1 000 000.</p>
+        }
+        <button type="submit" class="btn btn--primary" [disabled]="busy() !== null">
+          {{ busy() === 'work' ? 'Збереження…' : 'Додати роботу' }}
+        </button>
+      </form>
+
+      <form [formGroup]="materialForm" (ngSubmit)="setMaterial()" aria-labelledby="set-material-title">
+        <h3 id="set-material-title">Використаний матеріал</h3>
+        <div class="field">
+          <label for="material-id">Матеріал</label>
+          <select id="material-id" formControlName="materialId"
+                  [attr.aria-invalid]="materialForm.controls.materialId.touched && materialForm.controls.materialId.invalid">
+            <option [ngValue]="null">— оберіть —</option>
+            @for (material of materials(); track material.id) {
+              <option [ngValue]="material.id">{{ material.name }} ({{ material.stockQuantity }} {{ material.unit }} на складі)</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="material-quantity">Підсумкова кількість</label>
+          <input id="material-quantity" type="number" min="1" max="10000" formControlName="quantity"
+                 [attr.aria-invalid]="materialForm.controls.quantity.touched && materialForm.controls.quantity.invalid" />
+        </div>
+        @if (materialForm.touched && materialForm.invalid) {
+          <p class="field-error">Оберіть матеріал і вкажіть кількість від 1 до 10 000.</p>
+        }
+        <button type="submit" class="btn btn--primary" [disabled]="busy() !== null">
+          {{ busy() === 'material' ? 'Збереження…' : 'Зберегти кількість' }}
+        </button>
+      </form>
+    </div>
+  } @else if (request().status === 'Assigned') {
+    <p class="hint" *appHasRole="workRoles">Роботи й матеріали можна додати після того, як заявку розпочато.</p>
+  }
+</section>

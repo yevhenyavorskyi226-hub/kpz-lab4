@@ -1,0 +1,127 @@
+<div class="page-head">
+  <h1>{{ isEdit() ? 'Редагування заявки №' + request()?.id : 'Нова заявка на виїзд' }}</h1>
+  <a class="btn" [routerLink]="isEdit() ? ['/requests', request()?.id] : ['/requests']">Скасувати</a>
+</div>
+
+@if (formError(); as message) {
+  <div class="alert" role="alert" id="form-error">
+    <strong>Заявку не збережено</strong>
+    {{ message }}
+  </div>
+}
+@if (referenceError(); as message) {
+  <div class="alert" role="alert">{{ message }}</div>
+}
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate [attr.aria-busy]="saving()">
+  <fieldset class="group">
+    <legend>Клієнт і адреса</legend>
+
+    @if (request(); as existing) {
+      <dl class="props">
+        <dt>Клієнт</dt>
+        <dd>{{ existing.clientName }}, {{ existing.clientPhone }}</dd>
+        <dt>Адреса</dt>
+        <dd>{{ existing.address }}</dd>
+        <dt>Майстер</dt>
+        <dd>{{ existing.technicianName ?? 'не призначено' }} <span class="hint">(змінюється на сторінці заявки)</span></dd>
+      </dl>
+    } @else {
+      <div class="form-grid">
+        <div class="field">
+          <label for="rf-client-search">Пошук клієнта</label>
+          <input id="rf-client-search" type="search" [formControl]="clientSearch" placeholder="ПІБ або телефон" aria-describedby="rf-client-search-hint" />
+          <span class="hint" id="rf-client-search-hint" aria-live="polite">
+            {{ clientsLoading() ? 'Пошук…' : 'Знайдено: ' + clients().length }}
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="rf-clientId">Клієнт *</label>
+          <select id="rf-clientId" formControlName="clientId" [attr.aria-invalid]="!!fieldError('clientId')" aria-describedby="rf-clientId-error">
+            <option [ngValue]="null">— оберіть клієнта —</option>
+            @for (client of clientOptions(); track client.id) {
+              <option [ngValue]="client.id">{{ client.fullName }} · {{ client.phone }}</option>
+            }
+          </select>
+          <p class="field-error" id="rf-clientId-error">{{ fieldError('clientId') }}</p>
+        </div>
+
+        <div class="field wide">
+          <label for="rf-addressId">Адреса виїзду *</label>
+          <select id="rf-addressId" formControlName="addressId" [attr.aria-invalid]="!!fieldError('addressId')" aria-describedby="rf-addressId-error">
+            <option [ngValue]="null">
+              {{ addressesLoading() ? 'Завантаження адрес…' : form.controls.clientId.value === null ? '— спершу оберіть клієнта —' : '— оберіть адресу —' }}
+            </option>
+            @for (address of addresses(); track address.id) {
+              <option [ngValue]="address.id">{{ formatAddress(address) }}</option>
+            }
+          </select>
+          <p class="field-error" id="rf-addressId-error">{{ fieldError('addressId') }}</p>
+        </div>
+
+        <div class="field wide">
+          <label for="rf-technicianId">Майстер</label>
+          <select id="rf-technicianId" formControlName="technicianId" [attr.aria-invalid]="!!fieldError('technicianId')" aria-describedby="rf-technicianId-hint rf-technicianId-error">
+            <option [ngValue]="null">— призначити пізніше —</option>
+            @for (technician of technicians(); track technician.id) {
+              <option [ngValue]="technician.id">{{ technician.fullName }} ({{ technician.specialization }})</option>
+            }
+          </select>
+          <span class="hint" id="rf-technicianId-hint">Сервер перевірить, чи майстер вільний у вибраному вікні.</span>
+          <p class="field-error" id="rf-technicianId-error">{{ fieldError('technicianId') }}</p>
+        </div>
+      </div>
+    }
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Виїзд</legend>
+    <div class="form-grid">
+      <div class="field wide">
+        <label for="rf-description">Опис проблеми *</label>
+        <textarea id="rf-description" formControlName="description" maxlength="1000"
+                  [attr.aria-invalid]="!!fieldError('description')" aria-describedby="rf-description-hint rf-description-error"></textarea>
+        <span class="hint" id="rf-description-hint">Від 5 до 1000 символів · {{ form.controls.description.value.length }}/1000</span>
+        <p class="field-error" id="rf-description-error">{{ fieldError('description') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="rf-scheduledDate">Дата виїзду *</label>
+        <input id="rf-scheduledDate" type="date" formControlName="scheduledDate" [min]="today"
+               [attr.aria-invalid]="!!fieldError('scheduledDate')" aria-describedby="rf-scheduledDate-error" />
+        <p class="field-error" id="rf-scheduledDate-error">{{ fieldError('scheduledDate') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="rf-slotStart">Вікно з *</label>
+        <input id="rf-slotStart" type="time" formControlName="slotStart" step="1800"
+               [attr.aria-invalid]="!!fieldError('slotStart')" aria-describedby="rf-slotStart-error" />
+        <p class="field-error" id="rf-slotStart-error">{{ fieldError('slotStart') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="rf-slotEnd">до *</label>
+        <input id="rf-slotEnd" type="time" formControlName="slotEnd" step="1800"
+               [attr.aria-invalid]="!!fieldError('slotEnd')" aria-describedby="rf-slotEnd-error" />
+        <p class="field-error" id="rf-slotEnd-error">{{ fieldError('slotEnd') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="rf-priority">Пріоритет *</label>
+        <select id="rf-priority" formControlName="priority">
+          @for (priority of priorities; track priority) {
+            <option [ngValue]="priority">{{ priority | requestLabel }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="btn btn--primary" [disabled]="saving()">
+      {{ saving() ? 'Збереження…' : isEdit() ? 'Зберегти зміни' : 'Створити заявку' }}
+    </button>
+    <a class="btn" [routerLink]="isEdit() ? ['/requests', request()?.id] : ['/requests']">Скасувати</a>
+  </div>
+</form>

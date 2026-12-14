@@ -1,0 +1,11 @@
+<nav class="pager" aria-label="Сторінки списку">
+  <button type="button" class="btn" [disabled]="!hasPrevious()" (click)="pageChange.emit(page() - 1)">
+    ← Попередня
+  </button>
+  <span class="pager__info" aria-live="polite">
+    Сторінка {{ page() }} з {{ totalPages() || 1 }} · усього {{ totalCount() }}
+  </span>
+  <button type="button" class="btn" [disabled]="!hasNext()" (click)="pageChange.emit(page() + 1)">
+    Наступна →
+  </button>
+</nav>

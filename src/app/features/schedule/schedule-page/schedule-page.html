@@ -1,0 +1,44 @@
+<div class="page-head">
+  <h1>Календар майстрів</h1>
+</div>
+
+<div class="card toolbar">
+  <div class="field">
+    <label for="sch-technician">Майстер</label>
+    <select id="sch-technician" [value]="technicianId() ?? ''" (change)="selectTechnician($any($event.target).value)">
+      @for (technician of technicians(); track technician.id) {
+        <option [value]="technician.id">{{ technician.fullName }} — {{ technician.specialization }}</option>
+      }
+    </select>
+  </div>
+  <div class="week" role="group" aria-label="Тиждень">
+    <button type="button" class="btn" (click)="shiftWeek(-1)" aria-label="Попередній тиждень">←</button>
+    <span class="week__range" aria-live="polite">
+      {{ weekStart() | date: 'd MMM' }} – {{ weekEnd() | date: 'd MMM y' }}
+    </span>
+    <button type="button" class="btn" (click)="shiftWeek(1)" aria-label="Наступний тиждень">→</button>
+    <button type="button" class="btn btn--link" (click)="resetWeek()" [disabled]="weekStart() === today">Сьогодні</button>
+  </div>
+</div>
+
+<app-load-state [loading]="loading()" [error]="error()" [empty]="technicians().length === 0 && !loading()"
+                emptyText="Активних майстрів немає." (retry)="reload()">
+  <p class="summary">Виїздів за тиждень: <strong>{{ visitCount() }}</strong></p>
+  <ol class="days">
+    @for (day of days(); track day.date) {
+      <li class="day" [class.day--today]="day.date === today">
+        <h2 class="day__title">{{ day.date | date: 'EEEE, d MMMM' }}</h2>
+        @for (item of day.items; track item.requestId) {
+          <a class="visit" [routerLink]="['/requests', item.requestId]">
+            <span class="visit__time">{{ shortTime(item.slotStart) }}–{{ shortTime(item.slotEnd) }}</span>
+            <span class="visit__client">{{ item.clientName }}</span>
+            <span class="visit__address">{{ item.address }}</span>
+            <app-status-badge [value]="item.status" />
+          </a>
+        } @empty {
+          <p class="day__empty">Виїздів немає</p>
+        }
+      </li>
+    }
+  </ol>
+</app-load-state>

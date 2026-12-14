@@ -1,0 +1,114 @@
+<div class="page-head">
+  <h1>{{ canDispatch() ? 'Заявки на виїзд' : 'Мої заявки' }}</h1>
+  <a *appHasRole="dispatchRoles" class="btn btn--primary" routerLink="new">+ Нова заявка</a>
+</div>
+
+<form class="card filters" role="search" aria-label="Фільтри заявок" [formGroup]="filters" (submit)="$event.preventDefault()">
+  <div class="field filters__search">
+    <label for="f-search">Пошук в описі проблеми</label>
+    <input id="f-search" type="search" formControlName="search" placeholder="Наприклад: кондиціонер" maxlength="100" />
+  </div>
+
+  <div class="field">
+    <label for="f-status">Статус</label>
+    <select id="f-status" formControlName="status">
+      <option value="">Усі статуси</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status | requestLabel }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="f-priority">Пріоритет</label>
+    <select id="f-priority" formControlName="priority">
+      <option value="">Будь-який</option>
+      @for (priority of priorities; track priority) {
+        <option [value]="priority">{{ priority | requestLabel }}</option>
+      }
+    </select>
+  </div>
+
+  @if (canDispatch()) {
+    <div class="field">
+      <label for="f-technician">Майстер</label>
+      <select id="f-technician" formControlName="technicianId">
+        <option value="">Усі майстри</option>
+        @for (technician of technicians(); track technician.id) {
+          <option [value]="technician.id">{{ technician.fullName }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  <div class="field">
+    <label for="f-from">Дата виїзду від</label>
+    <input id="f-from" type="date" formControlName="from" />
+  </div>
+  <div class="field">
+    <label for="f-to">до</label>
+    <input id="f-to" type="date" formControlName="to" />
+  </div>
+
+  <div class="filters__reset">
+    <button type="button" class="btn btn--link" (click)="resetFilters()" [disabled]="!hasFilters()">Скинути фільтри</button>
+  </div>
+</form>
+
+<app-load-state
+  [loading]="loading()"
+  [error]="error()"
+  [empty]="isEmpty()"
+  [emptyText]="hasFilters() ? 'За цими фільтрами заявок немає. Змініть умови пошуку.' : 'Заявок поки немає.'"
+  (retry)="reload()"
+>
+  @if (page(); as p) {
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Заявки, сторінка {{ p.page }}</caption>
+        <thead>
+          <tr>
+            <th scope="col" [attr.aria-sort]="ariaSort('id')">
+              <button type="button" class="sort" (click)="sortBy('id')">№ <span aria-hidden="true">{{ sortIcon('id') }}</span></button>
+            </th>
+            <th scope="col" [attr.aria-sort]="ariaSort('scheduledDate')">
+              <button type="button" class="sort" (click)="sortBy('scheduledDate')">Виїзд <span aria-hidden="true">{{ sortIcon('scheduledDate') }}</span></button>
+            </th>
+            <th scope="col">Клієнт і адреса</th>
+            <th scope="col" class="hide-sm">Майстер</th>
+            <th scope="col" class="hide-sm" [attr.aria-sort]="ariaSort('priority')">
+              <button type="button" class="sort" (click)="sortBy('priority')">Пріоритет <span aria-hidden="true">{{ sortIcon('priority') }}</span></button>
+            </th>
+            <th scope="col">Статус</th>
+            <th scope="col" class="num hide-sm" [attr.aria-sort]="ariaSort('totalAmount')">
+              <button type="button" class="sort" (click)="sortBy('totalAmount')">Сума <span aria-hidden="true">{{ sortIcon('totalAmount') }}</span></button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of p.items; track item.id) {
+            <tr [class.overdue]="isOverdue(item)">
+              <td><a [routerLink]="[item.id]">№&nbsp;{{ item.id }}</a></td>
+              <td class="nowrap">
+                {{ item.scheduledDate | date: 'dd.MM.yyyy' }}<br />
+                <span class="muted">{{ shortTime(item.slotStart) }}–{{ shortTime(item.slotEnd) }}</span>
+                @if (isOverdue(item)) {
+                  <br /><span class="overdue__mark">прострочено</span>
+                }
+              </td>
+              <td>
+                {{ item.clientName }}<br />
+                <span class="muted">{{ item.address }}</span>
+              </td>
+              <td class="hide-sm">{{ item.technicianName ?? '— не призначено' }}</td>
+              <td class="hide-sm"><app-status-badge [value]="item.priority" /></td>
+              <td><app-status-badge [value]="item.status" /></td>
+              <td class="num hide-sm">{{ item.totalAmount ? (item.totalAmount | currency: 'UAH' : 'symbol-narrow') : '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [page]="p.page" [totalPages]="p.totalPages" [totalCount]="p.totalCount" (pageChange)="goToPage($event)" />
+  }
+</app-load-state>

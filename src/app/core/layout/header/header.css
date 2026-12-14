@@ -1,0 +1,33 @@
+.header {
+  background: #0f2a5c;
+  color: #fff;
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 0;
+}
+.brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; }
+.nav a {
+  color: #dbe5ff;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius);
+}
+.nav a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.nav a.active { background: rgb(255 255 255 / 0.18); color: #fff; font-weight: 600; }
+.user { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
+.user__name { font-weight: 600; }
+.user__role { color: #b9c7e6; font-size: 0.9rem; }
+.user .btn { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.4); min-height: 2rem; }
+.user .btn:hover { background: rgb(255 255 255 / 0.12); }
+@media (max-width: 40rem) {
+  /* Вузький екран: бренд і користувач у першому рядку, меню — окремим рядком на всю ширину. */
+  .nav { order: 3; flex-basis: 100%; }
+  .nav a { padding: 0.35rem 0.6rem; }
+  .user__role { display: none; }
+}

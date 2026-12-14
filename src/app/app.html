@@ -1,0 +1,9 @@
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+@if (navigating()) {
+  <div class="progress" role="progressbar" aria-label="Завантаження сторінки"></div>
+}
+<app-header />
+<main id="main" class="container" tabindex="-1">
+  <router-outlet />
+</main>
+<app-toast-host />

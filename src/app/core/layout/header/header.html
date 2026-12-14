@@ -1,0 +1,24 @@
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" routerLink="/requests">
+      <span class="brand__logo" aria-hidden="true">🛠</span> Виїзний сервіс
+    </a>
+
+    @if (auth.isAuthenticated()) {
+      <nav class="nav" aria-label="Головне меню">
+        <a routerLink="/requests" routerLinkActive="active" [routerLinkActiveOptions]="requestsLinkMatch"
+           ariaCurrentWhenActive="page">{{ requestsLabel() }}</a>
+        <a *appHasRole="dispatchRoles" routerLink="/requests/new" routerLinkActive="active"
+           ariaCurrentWhenActive="page">Нова заявка</a>
+        <a *appHasRole="dispatchRoles" routerLink="/schedule" routerLinkActive="active"
+           ariaCurrentWhenActive="page">Календар майстрів</a>
+      </nav>
+
+      <div class="user">
+        <span class="user__name">{{ auth.user()?.userName }}</span>
+        <span class="user__role">{{ roleText() }}</span>
+        <button type="button" class="btn" (click)="auth.logout()">Вийти</button>
+      </div>
+    }
+  </div>
+</header>

@@ -1,0 +1,16 @@
+.dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgb(15 23 42 / 0.25);
+}
+.dialog::backdrop { background: rgb(15 23 42 / 0.45); }
+.dialog h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+.dialog__body { color: var(--muted); }
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}

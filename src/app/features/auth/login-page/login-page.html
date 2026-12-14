@@ -1,0 +1,21 @@
+<section class="card narrow">
+  <h1>Вхід до CRM виїзного сервісу</h1>
+
+  @if (auth.isAuthenticated()) {
+    <p>Ви вже увійшли як <strong>{{ auth.user()?.userName }}</strong>.</p>
+    <a class="btn btn--primary" routerLink="/requests">До заявок</a>
+  } @else {
+    <p>
+      Вхід виконується через Keycloak (OpenID Connect). Пароль вводиться лише на сторінці
+      Keycloak — застосунок його не бачить і не зберігає.
+    </p>
+    <button type="button" class="btn btn--primary" (click)="login()" [disabled]="redirecting()">
+      {{ redirecting() ? 'Перенаправлення…' : 'Увійти через Keycloak' }}
+    </button>
+    <ul class="roles">
+      <li><strong>Диспетчер</strong> — реєструє й планує заявки, призначає майстрів, бачить календар.</li>
+      <li><strong>Майстер</strong> — бачить лише власні заявки, фіксує роботи й матеріали.</li>
+      <li><strong>Адміністратор</strong> — усі дії.</li>
+    </ul>
+  }
+</section>

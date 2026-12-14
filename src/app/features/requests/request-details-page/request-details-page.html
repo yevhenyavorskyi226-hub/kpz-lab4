@@ -1,0 +1,90 @@
+@let r = current();
+<div class="page-head">
+  <div>
+    <p class="crumbs"><a routerLink="/requests">← До списку заявок</a></p>
+    <h1>Заявка №{{ r.id }}</h1>
+  </div>
+  <div class="actions" *appHasRole="dispatchRoles">
+    @if (isOpen()) {
+      <a class="btn" [routerLink]="['edit']">Редагувати</a>
+    }
+    <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="busy() !== null">
+      {{ busy() === 'delete' ? 'Видалення…' : 'Видалити' }}
+    </button>
+  </div>
+</div>
+
+@if (actionError(); as message) {
+  <div class="alert" role="alert">
+    <strong>Дію не виконано</strong>
+    {{ message }}
+  </div>
+}
+
+<div class="layout">
+  <section class="card" aria-labelledby="info-title">
+    <h2 id="info-title" class="visually-hidden">Відомості про заявку</h2>
+    <div class="badges">
+      <app-status-badge [value]="r.status" />
+      <app-status-badge [value]="r.priority" />
+    </div>
+    <dl class="props">
+      <dt>Клієнт</dt>
+      <dd>{{ r.clientName }} · <a [href]="'tel:' + r.clientPhone">{{ r.clientPhone }}</a></dd>
+      <dt>Адреса</dt>
+      <dd>{{ r.address }}</dd>
+      <dt>Виїзд</dt>
+      <dd>{{ r.scheduledDate | date: 'EEEE, d MMMM y' }}, {{ shortTime(r.slotStart) }}–{{ shortTime(r.slotEnd) }}</dd>
+      <dt>Майстер</dt>
+      <dd>{{ r.technicianName ?? 'не призначено' }}</dd>
+      <dt>Створено</dt>
+      <dd>{{ r.createdAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
+      <dt>Сума</dt>
+      <dd>{{ r.status === 'Completed' ? (r.totalAmount | currency: 'UAH' : 'symbol-narrow') : 'розраховується під час закриття' }}</dd>
+    </dl>
+    <h3>Опис проблеми</h3>
+    <p class="description">{{ r.description }}</p>
+  </section>
+
+  <aside class="side">
+    @if (statusActions().length > 0) {
+      <section class="card" aria-labelledby="status-title">
+        <h2 id="status-title">Статус</h2>
+        <div class="actions">
+          @for (action of statusActions(); track action.status) {
+            <button type="button" class="btn" [class.btn--primary]="action.status !== 'Cancelled'"
+                    (click)="changeStatus(action)" [disabled]="busy() !== null">
+              {{ action.label }}
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    @if (canAssign()) {
+      <section class="card" aria-labelledby="assign-title">
+        <h2 id="assign-title">Майстер</h2>
+        <div class="field">
+          <label for="assign-technician">Призначений майстер</label>
+          <select id="assign-technician" [formControl]="technicianControl">
+            <option [ngValue]="null">— не призначено —</option>
+            @for (technician of technicians(); track technician.id) {
+              <option [ngValue]="technician.id">{{ technician.fullName }} ({{ technician.specialization }})</option>
+            }
+          </select>
+        </div>
+        <button type="button" class="btn btn--primary assign-btn" (click)="assignTechnician()"
+                [disabled]="busy() !== null || technicianControl.value === r.technicianId">
+          {{ busy() === 'assign' ? 'Збереження…' : 'Зберегти призначення' }}
+        </button>
+      </section>
+    }
+  </aside>
+</div>
+
+<app-request-work-panel [request]="r" (changed)="refresh()" />
+
+<app-confirm-dialog #deleteDialog title="Видалити заявку?" confirmText="Видалити" [danger]="true" (confirmed)="delete()">
+  <p>Заявку №{{ r.id }} ({{ r.clientName }}) буде видалено без можливості відновлення.</p>
+  <p>Видалити можна лише нову або скасовану заявку — інакше сервер відмовить.</p>
+</app-confirm-dialog>

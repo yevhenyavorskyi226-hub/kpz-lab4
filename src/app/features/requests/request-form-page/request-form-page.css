@@ -1,0 +1,11 @@
+.group {
+  border: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+.group legend {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+.field-error:empty { display: none; }

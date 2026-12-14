@@ -1,0 +1,115 @@
+$ ng generate environments
+CREATE src/environments/environment.ts (31 bytes)
+CREATE src/environments/environment.development.ts (31 bytes)
+UPDATE angular.json (2161 bytes)
+$ ng generate interceptor core/http/auth
+CREATE src/app/core/http/auth-interceptor.spec.ts (475 bytes)
+CREATE src/app/core/http/auth-interceptor.ts (149 bytes)
+$ ng generate interceptor core/http/error
+CREATE src/app/core/http/error-interceptor.spec.ts (479 bytes)
+CREATE src/app/core/http/error-interceptor.ts (150 bytes)
+$ ng generate service core/auth/auth-service
+CREATE src/app/core/auth/auth-service.spec.ts (346 bytes)
+CREATE src/app/core/auth/auth-service.ts (82 bytes)
+$ ng generate guard core/auth/auth --implements=CanMatch
+CREATE src/app/core/auth/auth-guard.spec.ts (454 bytes)
+CREATE src/app/core/auth/auth-guard.ts (125 bytes)
+$ ng generate guard core/auth/role --implements=CanActivate
+CREATE src/app/core/auth/role-guard.spec.ts (460 bytes)
+CREATE src/app/core/auth/role-guard.ts (128 bytes)
+$ ng generate guard core/forms/unsaved-changes --implements=CanDeactivate
+CREATE src/app/core/forms/unsaved-changes-guard.spec.ts (514 bytes)
+CREATE src/app/core/forms/unsaved-changes-guard.ts (187 bytes)
+$ ng generate service core/notifications/notification-service
+CREATE src/app/core/notifications/notification-service.spec.ts (386 bytes)
+CREATE src/app/core/notifications/notification-service.ts (90 bytes)
+$ ng generate component core/layout/header
+CREATE src/app/core/layout/header/header.css (0 bytes)
+CREATE src/app/core/layout/header/header.spec.ts (532 bytes)
+CREATE src/app/core/layout/header/header.ts (185 bytes)
+CREATE src/app/core/layout/header/header.html (21 bytes)
+$ ng generate component core/layout/toast-host
+CREATE src/app/core/layout/toast-host/toast-host.css (0 bytes)
+CREATE src/app/core/layout/toast-host/toast-host.spec.ts (554 bytes)
+CREATE src/app/core/layout/toast-host/toast-host.ts (200 bytes)
+CREATE src/app/core/layout/toast-host/toast-host.html (25 bytes)
+$ ng generate component shared/confirm-dialog
+CREATE src/app/shared/confirm-dialog/confirm-dialog.css (0 bytes)
+CREATE src/app/shared/confirm-dialog/confirm-dialog.spec.ts (582 bytes)
+CREATE src/app/shared/confirm-dialog/confirm-dialog.ts (216 bytes)
+CREATE src/app/shared/confirm-dialog/confirm-dialog.html (29 bytes)
+$ ng generate component shared/status-badge
+CREATE src/app/shared/status-badge/status-badge.css (0 bytes)
+CREATE src/app/shared/status-badge/status-badge.spec.ts (568 bytes)
+CREATE src/app/shared/status-badge/status-badge.ts (208 bytes)
+CREATE src/app/shared/status-badge/status-badge.html (27 bytes)
+$ ng generate component shared/load-state
+CREATE src/app/shared/load-state/load-state.css (0 bytes)
+CREATE src/app/shared/load-state/load-state.spec.ts (554 bytes)
+CREATE src/app/shared/load-state/load-state.ts (200 bytes)
+CREATE src/app/shared/load-state/load-state.html (25 bytes)
+$ ng generate service features/requests/request-api-service
+CREATE src/app/features/requests/request-api-service.spec.ts (377 bytes)
+CREATE src/app/features/requests/request-api-service.ts (88 bytes)
+$ ng generate resolver features/requests/request
+CREATE src/app/features/requests/request-resolver.spec.ts (497 bytes)
+CREATE src/app/features/requests/request-resolver.ts (135 bytes)
+$ ng generate component features/requests/requests-page
+CREATE src/app/features/requests/requests-page/requests-page.css (0 bytes)
+CREATE src/app/features/requests/requests-page/requests-page.spec.ts (575 bytes)
+CREATE src/app/features/requests/requests-page/requests-page.ts (212 bytes)
+CREATE src/app/features/requests/requests-page/requests-page.html (28 bytes)
+$ ng generate component features/requests/request-details-page
+CREATE src/app/features/requests/request-details-page/request-details-page.css (0 bytes)
+CREATE src/app/features/requests/request-details-page/request-details-page.spec.ts (618 bytes)
+CREATE src/app/features/requests/request-details-page/request-details-page.ts (239 bytes)
+CREATE src/app/features/requests/request-details-page/request-details-page.html (35 bytes)
+$ ng generate component features/requests/request-form-page
+CREATE src/app/features/requests/request-form-page/request-form-page.css (0 bytes)
+CREATE src/app/features/requests/request-form-page/request-form-page.spec.ts (597 bytes)
+CREATE src/app/features/requests/request-form-page/request-form-page.ts (227 bytes)
+CREATE src/app/features/requests/request-form-page/request-form-page.html (32 bytes)
+$ ng generate component features/requests/request-work-panel
+CREATE src/app/features/requests/request-work-panel/request-work-panel.css (0 bytes)
+CREATE src/app/features/requests/request-work-panel/request-work-panel.spec.ts (604 bytes)
+CREATE src/app/features/requests/request-work-panel/request-work-panel.ts (231 bytes)
+CREATE src/app/features/requests/request-work-panel/request-work-panel.html (33 bytes)
+$ ng generate component features/schedule/schedule-page
+CREATE src/app/features/schedule/schedule-page/schedule-page.css (0 bytes)
+CREATE src/app/features/schedule/schedule-page/schedule-page.spec.ts (575 bytes)
+CREATE src/app/features/schedule/schedule-page/schedule-page.ts (212 bytes)
+CREATE src/app/features/schedule/schedule-page/schedule-page.html (28 bytes)
+$ ng generate component features/auth/login-page
+CREATE src/app/features/auth/login-page/login-page.css (0 bytes)
+CREATE src/app/features/auth/login-page/login-page.spec.ts (554 bytes)
+CREATE src/app/features/auth/login-page/login-page.ts (200 bytes)
+CREATE src/app/features/auth/login-page/login-page.html (25 bytes)
+$ ng generate component features/auth/auth-callback-page
+CREATE src/app/features/auth/auth-callback-page/auth-callback-page.css (0 bytes)
+CREATE src/app/features/auth/auth-callback-page/auth-callback-page.spec.ts (604 bytes)
+CREATE src/app/features/auth/auth-callback-page/auth-callback-page.ts (231 bytes)
+CREATE src/app/features/auth/auth-callback-page/auth-callback-page.html (33 bytes)
+$ ng generate component features/errors/not-found-page
+CREATE src/app/features/errors/not-found-page/not-found-page.css (0 bytes)
+CREATE src/app/features/errors/not-found-page/not-found-page.spec.ts (576 bytes)
+CREATE src/app/features/errors/not-found-page/not-found-page.ts (215 bytes)
+CREATE src/app/features/errors/not-found-page/not-found-page.html (29 bytes)
+$ ng generate component features/errors/forbidden-page
+CREATE src/app/features/errors/forbidden-page/forbidden-page.css (0 bytes)
+CREATE src/app/features/errors/forbidden-page/forbidden-page.spec.ts (582 bytes)
+CREATE src/app/features/errors/forbidden-page/forbidden-page.ts (216 bytes)
+CREATE src/app/features/errors/forbidden-page/forbidden-page.html (29 bytes)
+$ ng generate pipe shared/request-label
+CREATE src/app/shared/request-label-pipe.spec.ts (212 bytes)
+CREATE src/app/shared/request-label-pipe.ts (228 bytes)
+$ ng generate directive core/auth/has-role
+CREATE src/app/core/auth/has-role.spec.ts (192 bytes)
+CREATE src/app/core/auth/has-role.ts (113 bytes)
+$ ng generate service core/reference/reference-api-service
+CREATE src/app/core/reference/reference-api-service.spec.ts (387 bytes)
+CREATE src/app/core/reference/reference-api-service.ts (90 bytes)
+$ ng generate component shared/pager
+CREATE src/app/shared/pager/pager.css (0 bytes)
+CREATE src/app/shared/pager/pager.spec.ts (525 bytes)
+CREATE src/app/shared/pager/pager.ts (181 bytes)
+CREATE src/app/shared/pager/pager.html (20 bytes)

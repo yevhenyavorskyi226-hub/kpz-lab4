@@ -1,0 +1,19 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names           |  Raw size | Estimated transfer size
+main-V2D4IDS2.js    | main            | 315.14 kB |                86.67 kB
+styles-TADBQN7I.css | styles          |   3.41 kB |                 1.07 kB
+
+                    | Initial total   | 318.56 kB |                87.74 kB
+
+Lazy chunk files    | Names           |  Raw size | Estimated transfer size
+chunk-fxOl2LQA.js   | requests-routes |  97.91 kB |                22.56 kB
+chunk-CZWDsYnO.js   | schedule-page   |   6.04 kB |                 2.31 kB
+chunk-DFsU32_l.js   | -               |   5.84 kB |                 2.33 kB
+chunk-Bq9hg8hB.js   | forbidden-page  | 786 bytes |               786 bytes
+chunk-BGcaxO1T.js   | not-found-page  | 687 bytes |               687 bytes
+
+Application bundle generation complete. [1.391 seconds] - 2026-12-14T21:19:20.505Z
+
+Output location: /Users/yevgen/Documents/lab_kpz/Kpz.Lab4/dist/field-service-crm
+

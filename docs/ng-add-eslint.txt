@@ -1,0 +1,15 @@
+    angular-eslint v22 matches this workspace's Angular v22.
+    
+    All angular-eslint dependencies have been successfully installed 🎉
+    
+    Please see https://github.com/angular-eslint/angular-eslint for how to add ESLint configuration to your project.
+    
+    We detected that you have a single project in your workspace and no existing linter wired up, so we are configuring ESLint for you automatically.
+    
+    Please see https://github.com/angular-eslint/angular-eslint for more information.
+    
+CREATE eslint.config.js (1004 bytes)
+UPDATE package.json (938 bytes)
+UPDATE angular.json (2445 bytes)
+- Installing packages (npm)...
+✔ Packages installed successfully.

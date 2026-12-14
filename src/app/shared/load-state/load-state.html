@@ -1,0 +1,14 @@
+@if (error()) {
+  <div class="state state--error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="btn" (click)="retry.emit()">Спробувати ще раз</button>
+  </div>
+} @else if (empty() && loading()) {
+  <p class="state" role="status"><span class="spinner" aria-hidden="true"></span> Завантаження…</p>
+} @else if (empty()) {
+  <p class="state state--empty" role="status">{{ emptyText() }}</p>
+} @else {
+  <div class="content" [class.content--busy]="loading()" [attr.aria-busy]="loading()">
+    <ng-content />
+  </div>
+}

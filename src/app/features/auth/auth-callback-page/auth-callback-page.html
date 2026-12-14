@@ -1,0 +1,9 @@
+<section class="card narrow">
+  @if (failure(); as message) {
+    <h1>Вхід не виконано</h1>
+    <p class="alert" role="alert">{{ message }}</p>
+    <a class="btn btn--primary" routerLink="/login">Спробувати ще раз</a>
+  } @else {
+    <p role="status">Завершуємо вхід…</p>
+  }
+</section>

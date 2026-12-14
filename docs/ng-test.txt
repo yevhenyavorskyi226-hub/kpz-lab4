@@ -1,0 +1,49 @@
+❯ Building...
+✔ Building...
+Application bundle generation complete. [0.887 seconds] - 2026-12-14T21:19:17.494Z
+
+
+ RUN  v5.1.2 /Users/yevgen/Documents/lab_kpz/Kpz.Lab4
+
+ ✓ |field-service-crm| src/app/core/auth/auth-service.spec.ts > AuthService > userFromToken читає ім’я та відомі ролі з claims маркера 3ms
+ ✓ |field-service-crm| src/app/core/auth/auth-service.spec.ts > AuthService > completeLogin відхиляє відповідь із чужим state і не звертається до Keycloak 10ms
+ ✓ |field-service-crm| src/app/core/auth/auth-service.spec.ts > AuthService > completeLogin обмінює code на маркер (з code_verifier) і зберігає сесію 3ms
+ ✓ |field-service-crm| src/app/shared/load-state/load-state.spec.ts > LoadState > показує завантаження, поки даних немає 31ms
+ ✓ |field-service-crm| src/app/shared/load-state/load-state.spec.ts > LoadState > показує порожній стан після завантаження 10ms
+ ✓ |field-service-crm| src/app/shared/load-state/load-state.spec.ts > LoadState > показує помилку з кнопкою повтору, яка генерує подію retry 9ms
+ ✓ |field-service-crm| src/app/features/requests/request-api-service.spec.ts > RequestApiService (HTTP) > GET /requests передає лише заповнені фільтри 10ms
+ ✓ |field-service-crm| src/app/features/requests/request-api-service.spec.ts > RequestApiService (HTTP) > POST /requests надсилає тіло заявки й повертає створений запис 7ms
+ ✓ |field-service-crm| src/app/features/requests/request-api-service.spec.ts > RequestApiService (HTTP) > PUT і DELETE звертаються до адреси конкретної заявки 2ms
+ ✓ |field-service-crm| src/app/features/requests/request-api-service.spec.ts > RequestApiService (HTTP) > помилку API (409) передає підписнику як HttpErrorResponse 3ms
+ ✓ |field-service-crm| src/app/core/auth/has-role.spec.ts > HasRole > показує елемент лише користувачу з дозволеною роллю й реагує на зміну входу 38ms
+ ✓ |field-service-crm| src/app/features/requests/request-resolver.spec.ts > requestResolver > некоректний id не надсилає запит і веде на /not-found 11ms
+ ✓ |field-service-crm| src/app/features/requests/request-resolver.spec.ts > requestResolver > повертає заявку, яку віддав API 7ms
+ ✓ |field-service-crm| src/app/features/requests/request-resolver.spec.ts > requestResolver > відповідь 404 перенаправляє на /not-found 3ms
+ ✓ |field-service-crm| src/app/features/requests/request-resolver.spec.ts > requestResolver > відповідь 403 перенаправляє на /forbidden 2ms
+ ✓ |field-service-crm| src/app/core/auth/auth-guard.spec.ts > authGuard > без входу веде на /login і запам’ятовує адресу повернення 5ms
+ ✓ |field-service-crm| src/app/core/auth/auth-guard.spec.ts > authGuard > після входу маршрут збігається 4ms
+ ✓ |field-service-crm| src/app/features/requests/requests-page/request-query-params.spec.ts > request-query-params > відкидає некоректні значення з адреси замість надсилати їх на сервер 0ms
+ ✓ |field-service-crm| src/app/features/requests/requests-page/request-query-params.spec.ts > request-query-params > прямий і зворотний перетворювачі узгоджені, а значення за замовчуванням не пишуться в URL 0ms
+ ✓ |field-service-crm| src/app/shared/request-label-pipe.spec.ts > RequestLabelPipe > перекладає статуси й пріоритети заявки 0ms
+ ✓ |field-service-crm| src/app/shared/request-label-pipe.spec.ts > RequestLabelPipe > порожнє значення показує як тире, невідоме — без змін 0ms
+ ✓ |field-service-crm| src/app/core/auth/role-guard.spec.ts > roleGuard > пропускає диспетчера на маршрут для диспетчерів 4ms
+ ✓ |field-service-crm| src/app/core/auth/role-guard.spec.ts > roleGuard > майстра перенаправляє на /forbidden 2ms
+ ✓ |field-service-crm| src/app/core/auth/role-guard.spec.ts > roleGuard > неавтентифікованого користувача перенаправляє на /login 1ms
+ ✓ |field-service-crm| src/app/core/http/error-interceptor.spec.ts > errorInterceptor > після 401 очищає сесію, веде на /login і передає помилку далі 4ms
+ ✓ |field-service-crm| src/app/core/http/error-interceptor.spec.ts > errorInterceptor > інші помилки (409) не чіпає 1ms
+ ✓ |field-service-crm| src/app/app.spec.ts > App > рендерить каркас: посилання для клавіатури, шапку й основну область 41ms
+ ✓ |field-service-crm| src/app/app.spec.ts > App > без входу не показує меню розділів 6ms
+ ✓ |field-service-crm| src/app/core/http/auth-interceptor.spec.ts > authInterceptor > додає Bearer-маркер до запитів на API 6ms
+ ✓ |field-service-crm| src/app/core/http/auth-interceptor.spec.ts > authInterceptor > не надсилає маркер стороннім адресам (Keycloak) 2ms
+ ✓ |field-service-crm| src/app/core/http/auth-interceptor.spec.ts > authInterceptor > без входу запит іде без заголовка 1ms
+ ✓ |field-service-crm| src/app/features/requests/request-form-page/request-form-page.spec.ts > RequestFormPage (Reactive Form) > порожня форма некоректна: обов’язкові поля, і запит не надсилається 56ms
+ ✓ |field-service-crm| src/app/features/requests/request-form-page/request-form-page.spec.ts > RequestFormPage (Reactive Form) > перевіряє довжину опису без пробілів, дату в минулому й порядок часового вікна 9ms
+ ✓ |field-service-crm| src/app/features/requests/request-form-page/request-form-page.spec.ts > RequestFormPage (Reactive Form) > коректні дані надсилає через POST і переходить на сторінку нової заявки 7ms
+ ✓ |field-service-crm| src/app/features/requests/request-form-page/request-form-page.spec.ts > RequestFormPage (Reactive Form) > помилки валідації сервера (400) показує біля відповідних полів 7ms
+ ✓ |field-service-crm| src/app/features/requests/request-form-page/request-form-page.spec.ts > RequestFormPage (Reactive Form) > 409 «майстер зайнятий» (перевіряє лише сервер) позначає поле майстра й показує повідомлення 6ms
+
+ Test Files  13 passed (13)
+      Tests  36 passed (36)
+   Start at  23:19:17
+   Duration  1.09s (environment 72%, setup 17%, transform 4%, tests 4%, import 3%)
+

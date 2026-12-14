@@ -1,0 +1,22 @@
+.panel h2 { margin-top: 0; }
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; }
+.empty { color: var(--muted); }
+.code { color: var(--muted); font-size: 0.8rem; }
+.total { margin: 1rem 0 0; }
+.hint { color: var(--muted); font-size: 0.875rem; margin-left: 0.35rem; }
+.forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.forms form { display: grid; gap: 0.75rem; align-content: start; }
+.forms h3 { margin: 0; font-size: 1rem; }
+.forms .btn { justify-self: start; }
